@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProductEfConsole")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e41e42e9354eea9cc64dce22fdda15326b90c5b1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+38fcb1dbe5664635d024a14c0cf311b87d472dd5")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProductEfConsole")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProductEfConsole")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
