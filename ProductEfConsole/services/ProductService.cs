@@ -118,4 +118,20 @@ public class ProductService : IProductService
 
         return _repository.SortProducts(sortBy);
     }
+    public List<Product> GetPagedProducts(string? search, int page,int pageSize,string? sortBy)
+    {
+        if (page <= 0)
+        {
+            Console.WriteLine("Trang phải lớn hơn 0.");
+            return new List<Product>();
+        }
+
+        if (pageSize <= 0)
+        {
+            Console.WriteLine("PageSize phải lớn hơn 0.");
+            return new List<Product>();
+        }
+
+        return _repository.GetPagedProducts(search, page, pageSize, sortBy);
+    }
 }

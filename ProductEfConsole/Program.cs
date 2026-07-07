@@ -13,6 +13,7 @@ while (true)
     Console.WriteLine("6. Tìm kiếm theo từ khóa");
     Console.WriteLine("7. Phân trang sản phẩm");
     Console.WriteLine("8. Sắp xếp sản phẩm");
+    Console.WriteLine("9. Tìm kiếm + Sắp xếp + Phân trang");
     Console.WriteLine("0. Thoát");
 
     Console.Write("Chọn: ");
@@ -244,6 +245,62 @@ while (true)
                 foreach (var product in products)
                 {
                     Console.WriteLine(product);
+                }
+
+                break;
+            }
+        case 9:
+            {
+                Console.Write("Nhập từ khóa (Enter nếu không tìm): ");
+                string? search = Console.ReadLine();
+
+                Console.WriteLine("Sắp xếp:");
+                Console.WriteLine("1. Theo tên");
+                Console.WriteLine("2. Theo giá");
+                Console.Write("Chọn: ");
+
+                string? sortBy = null;
+
+                if (int.TryParse(Console.ReadLine(), out int sortChoice))
+                {
+                    if (sortChoice == 1)
+                    {
+                        sortBy = "name";
+                    }
+                    else if (sortChoice == 2)
+                    {
+                        sortBy = "price";
+                    }
+                }
+
+                int page;
+                Console.Write("Nhập trang: ");
+                while (!int.TryParse(Console.ReadLine(), out page))
+                {
+                    Console.Write("Trang không hợp lệ. Nhập lại: ");
+                }
+
+                int pageSize;
+                Console.Write("Nhập số lượng mỗi trang: ");
+                while (!int.TryParse(Console.ReadLine(), out pageSize))
+                {
+                    Console.Write("Số lượng không hợp lệ. Nhập lại: ");
+                }
+
+                var products = productService.GetPagedProducts(search, page, pageSize, sortBy);
+
+                if (products.Count == 0)
+                {
+                    Console.WriteLine("Không có dữ liệu.");
+                }
+                else
+                {
+                    Console.WriteLine($"\n===== Trang {page} =====");
+
+                    foreach (var product in products)
+                    {
+                        Console.WriteLine(product.ToString());
+                    }
                 }
 
                 break;

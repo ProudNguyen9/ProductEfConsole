@@ -68,4 +68,30 @@ public class ProductRepository : IProductRepository
 
         return new List<Product>();
     }
+    public List<Product> GetPagedProducts(string? search ,int page,int pageSize,string? sortBy)
+{
+    IQueryable<Product> query = _context.Products;
+
+    // Search
+    if (!string.IsNullOrWhiteSpace(search))
+    {
+        query = query.Where(p => p.ProductName!.Contains(search));
+    }
+
+    // Sort
+    if (sortBy == "name")
+    {
+        query = query.OrderBy(p => p.ProductName);
+    }
+    else if (sortBy == "price")
+    {
+        query = query.OrderBy(p => p.Price);
+    }
+
+    // Paging
+    query = query.Skip((page - 1) * pageSize)
+                 .Take(pageSize);
+
+    return query.ToList();
+}
 }
