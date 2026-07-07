@@ -16,6 +16,9 @@ while (true)
     Console.WriteLine("8. Sắp xếp sản phẩm");
     Console.WriteLine("9. Tìm kiếm + Sắp xếp + Phân trang");
     Console.WriteLine("10. Xóa Category");
+    Console.WriteLine("11. Thêm Category");
+    Console.WriteLine("12. Xem danh sách Category");
+    Console.WriteLine("13. Cập nhật Category");
     Console.WriteLine("0. Thoát");
 
     Console.Write("Chọn: ");
@@ -319,6 +322,61 @@ while (true)
                 }
 
                 categoryService.DeleteCategory(id);
+
+                break;
+            }
+        case 11:
+            {
+                Category category = new Category();
+
+                Console.Write("Nhập tên Category: ");
+                category.CategoryName = Console.ReadLine();
+
+                categoryService.AddCategory(category);
+
+                Console.WriteLine("Thêm Category thành công.");
+
+                break;
+            }
+        case 12:
+            {
+                var categories = categoryService.GetAllCategories();
+
+                if (categories.Count == 0)
+                {
+                    Console.WriteLine("Danh sách Category trống.");
+                }
+                else
+                {
+                    foreach (var category in categories)
+                    {
+                        Console.WriteLine($"{category.CategoryId} | {category.CategoryName}");
+                    }
+                }
+
+                break;
+            }
+        case 13:
+            {
+                Category category = new Category();
+
+                int id;
+
+                Console.Write("Nhập ID Category: ");
+
+                while (!int.TryParse(Console.ReadLine(), out id))
+                {
+                    Console.Write("ID không hợp lệ. Nhập lại: ");
+                }
+
+                category.CategoryId = id;
+
+                Console.Write("Tên mới: ");
+                category.CategoryName = Console.ReadLine();
+
+                categoryService.UpdateCategory(category);
+
+                Console.WriteLine("Cập nhật thành công.");
 
                 break;
             }

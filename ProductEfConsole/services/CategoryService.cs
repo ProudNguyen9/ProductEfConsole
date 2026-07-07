@@ -21,6 +21,12 @@ public class CategoryService : ICategoryService
 
     public void AddCategory(Category category)
     {
+        if (string.IsNullOrWhiteSpace(category.CategoryName))
+        {
+            Console.WriteLine("Tên loại sản phẩm không được để trống.");
+            return;
+        }
+
         _repository.Add(category);
     }
 
