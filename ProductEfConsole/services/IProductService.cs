@@ -12,4 +12,5 @@ public  interface IProductService
     void UpdateProduct(Product product);
 
     void DeleteProduct(int id);
+     List<Product> GetPagedProducts(int page, int pageSize);
 }

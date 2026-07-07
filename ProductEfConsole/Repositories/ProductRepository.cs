@@ -43,4 +43,11 @@ public class ProductRepository : IProductRepository
         return _context.Products.Where(p => p.ProductName!.ToLower().Contains(keyword))
         .ToList();
     }
+    public List<Product> GetPagedProducts(int page, int pageSize)
+    {
+        return _context.Products
+                       .Skip((page - 1) * pageSize)
+                       .Take(pageSize)
+                       .ToList();
+    }
 }

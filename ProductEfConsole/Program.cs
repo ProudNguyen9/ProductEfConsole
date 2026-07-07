@@ -11,6 +11,7 @@ while (true)
     Console.WriteLine("4. Cập nhật sản phẩm");
     Console.WriteLine("5. Xóa sản phẩm");
     Console.WriteLine("6. Tìm kiếm theo từ khóa");
+    Console.WriteLine("7. Phân trang sản phẩm");
     Console.WriteLine("0. Thoát");
 
     Console.Write("Chọn: ");
@@ -173,7 +174,41 @@ while (true)
 
                 break;
             }
+        case 7:
+            {
+                int page;
+                int pageSize;
 
+                Console.Write("Nhập số trang: ");
+                while (!int.TryParse(Console.ReadLine(), out page))
+                {
+                    Console.Write("Số trang không hợp lệ. Nhập lại: ");
+                }
+
+                Console.Write("Nhập số lượng sản phẩm mỗi trang: ");
+                while (!int.TryParse(Console.ReadLine(), out pageSize))
+                {
+                    Console.Write("Số lượng không hợp lệ. Nhập lại: ");
+                }
+
+                var products = productService.GetPagedProducts(page, pageSize);
+
+                if (products.Count == 0)
+                {
+                    Console.WriteLine("Không có dữ liệu.");
+                }
+                else
+                {
+                    Console.WriteLine($"\n===== Trang {page} =====");
+
+                    foreach (var product in products)
+                    {
+                        Console.WriteLine(product.ToString()); 
+                    }
+                }
+
+                break;
+            }
         case 0:
             {
                 Console.WriteLine("Tạm biệt");

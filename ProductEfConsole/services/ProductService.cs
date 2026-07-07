@@ -82,5 +82,30 @@ public class ProductService : IProductService
         return products;
     }
 
+    public List<Product> GetPagedProducts(int page, int pageSize)
+    {
+        if (page <= 0)
+        {
+            Console.WriteLine("Số trang phải lớn hơn 0.");
+            return new List<Product>();
+        }
 
+        if (pageSize <= 0)
+        {
+            Console.WriteLine("Số lượng sản phẩm mỗi trang phải lớn hơn 0.");
+            return new List<Product>();
+        }
+
+        int totalProducts = _repository.GetAll().Count;
+
+        int totalPages = (int)Math.Ceiling((double)totalProducts / pageSize);
+
+        if (page > totalPages)
+        {
+            Console.WriteLine($"Chỉ có {totalPages} trang.");
+            return new List<Product>();
+        }
+
+        return _repository.GetPagedProducts(page, pageSize);
+    }
 }
