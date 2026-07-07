@@ -13,4 +13,5 @@ public interface IProductRepository
 
     void Delete(Product product);
     List<Product> GetPagedProducts(int page, int pageSize);
+    List<Product> SortProducts(string sortBy);
 }

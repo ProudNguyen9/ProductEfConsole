@@ -50,4 +50,22 @@ public class ProductRepository : IProductRepository
                        .Take(pageSize)
                        .ToList();
     }
+    public List<Product> SortProducts(string sortBy)
+    {
+        if (sortBy == "name")
+        {
+            return _context.Products
+                           .OrderBy(p => p.ProductName)
+                           .ToList();
+        }
+
+        if (sortBy == "price")
+        {
+            return _context.Products
+                           .OrderBy(p => p.Price)
+                           .ToList();
+        }
+
+        return new List<Product>();
+    }
 }

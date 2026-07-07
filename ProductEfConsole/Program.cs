@@ -12,6 +12,7 @@ while (true)
     Console.WriteLine("5. Xóa sản phẩm");
     Console.WriteLine("6. Tìm kiếm theo từ khóa");
     Console.WriteLine("7. Phân trang sản phẩm");
+    Console.WriteLine("8. Sắp xếp sản phẩm");
     Console.WriteLine("0. Thoát");
 
     Console.Write("Chọn: ");
@@ -203,8 +204,46 @@ while (true)
 
                     foreach (var product in products)
                     {
-                        Console.WriteLine(product.ToString()); 
+                        Console.WriteLine(product.ToString());
                     }
+                }
+
+                break;
+            }
+        case 8:
+            {
+                Console.WriteLine("1. Sắp xếp theo tên");
+                Console.WriteLine("2. Sắp xếp theo giá");
+
+                Console.Write("Chọn: ");
+
+                if (!int.TryParse(Console.ReadLine(), out int sortChoice))
+                {
+                    Console.WriteLine("Lựa chọn không hợp lệ.");
+                    break;
+                }
+
+                string sortBy;
+
+                if (sortChoice == 1)
+                {
+                    sortBy = "name";
+                }
+                else if (sortChoice == 2)
+                {
+                    sortBy = "price";
+                }
+                else
+                {
+                    Console.WriteLine("Lựa chọn không hợp lệ.");
+                    break;
+                }
+
+                var products = productService.SortProducts(sortBy);
+
+                foreach (var product in products)
+                {
+                    Console.WriteLine(product);
                 }
 
                 break;

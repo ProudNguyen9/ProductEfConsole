@@ -108,4 +108,14 @@ public class ProductService : IProductService
 
         return _repository.GetPagedProducts(page, pageSize);
     }
+    public List<Product> SortProducts(string sortBy)
+    {
+        if (string.IsNullOrWhiteSpace(sortBy))
+        {
+            Console.WriteLine("Tiêu chí sắp xếp không hợp lệ.");
+            return new List<Product>();
+        }
+
+        return _repository.SortProducts(sortBy);
+    }
 }

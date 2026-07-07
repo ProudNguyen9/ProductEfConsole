@@ -13,4 +13,5 @@ public  interface IProductService
 
     void DeleteProduct(int id);
      List<Product> GetPagedProducts(int page, int pageSize);
+     List<Product> SortProducts(string sortBy);
 }
