@@ -3,7 +3,7 @@ namespace ProductConsoleEF.Models
     public class Product
     {
         public int ProductId { get; set; }
-
+        public int CategoryId { get; set; }
         public string? ProductName { get; set; }
 
         public decimal Price { get; set; }
@@ -16,6 +16,7 @@ namespace ProductConsoleEF.Models
         {
             return $"ID: {ProductId} | Tên: {ProductName} | Giá: {Price} | Số lượng: {Quantity} | Mô tả: {Description} | Ngày tạo: {CreatedAt:dd/MM/yyyy HH:mm:ss}";
         }
+        public Category? Category { get; set; }
     }
 
 }

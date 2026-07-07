@@ -6,4 +6,6 @@ namespace ProductConsoleEF.Models
 
         public string? CategoryName { get; set; }
     }
+    
+    
 }
