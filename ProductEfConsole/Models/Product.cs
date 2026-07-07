@@ -11,6 +11,6 @@ namespace ProductConsoleEF.Models
         public int Quantity { get; set; }
 
         public string? Description { get; set; }
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 }
