@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using ProductConsoleEF.Data;
 using ProductConsoleEF.Models;
 
@@ -18,7 +19,9 @@ public class ProductRepository : IProductRepository
 
     public List<Product> GetAll()
     {
-        return _context.Products.ToList();
+        return  _context.Products
+                   .Include(p => p.Category)
+                   .ToList();
     }
 
     public Product? GetById(int id)

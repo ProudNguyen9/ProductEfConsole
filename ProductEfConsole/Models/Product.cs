@@ -14,7 +14,7 @@ namespace ProductConsoleEF.Models
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public override string ToString()
         {
-            return $"ID: {ProductId} | Tên: {ProductName} | Giá: {Price} | Số lượng: {Quantity} | Mô tả: {Description} | Ngày tạo: {CreatedAt:dd/MM/yyyy HH:mm:ss}";
+            return $"{ProductId} | {ProductName} | {Price} | {Quantity} | {Description} | {Category?.CategoryName}";
         }
         public Category? Category { get; set; }
     }
