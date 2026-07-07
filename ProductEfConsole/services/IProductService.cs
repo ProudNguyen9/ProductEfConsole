@@ -5,6 +5,7 @@ public  interface IProductService
      void AddProduct(Product product);
 
     List<Product> GetAllProducts();
+    List<Product> SearchByKeyWord(string keywork);
 
     Product? GetProductById(int id);
 

@@ -38,5 +38,9 @@ public class ProductRepository : IProductRepository
         _context.SaveChanges();
     }
 
-
+    public List<Product> GetByKeyWord(string keyword)
+    {
+        return _context.Products.Where(p => p.ProductName!.ToLower().Contains(keyword))
+        .ToList();
+    }
 }

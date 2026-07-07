@@ -5,6 +5,7 @@ public interface IProductRepository
     void Add(Product product);
 
     List<Product> GetAll();
+    List<Product> GetByKeyWord(string keywork);
 
     Product? GetById(int id);
 

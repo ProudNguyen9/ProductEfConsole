@@ -11,16 +11,16 @@ public class ProductService : IProductService
 
     public void AddProduct(Product product)
     {
-        List<string> validationErrors  = validator.Validate(product);
-        if (validationErrors .Count() == 0)
+        List<string> validationErrors = validator.Validate(product);
+        if (validationErrors.Count() == 0)
         {
             _repository.Add(product);
         }
         else
         {
-             foreach ( var i in validationErrors   )
+            foreach (var i in validationErrors)
             {
-                 Console.WriteLine("Lỗi :"+ i);
+                Console.WriteLine("Lỗi :" + i);
             }
         }
     }
@@ -63,4 +63,24 @@ public class ProductService : IProductService
 
         _repository.Delete(product);
     }
+
+    public List<Product> SearchByKeyWord(string keyword)
+    {
+        if (string.IsNullOrWhiteSpace(keyword))
+        {
+            Console.WriteLine("Keyword không hợp lệ.");
+            return new List<Product>();
+        }
+
+        var products = _repository.GetByKeyWord(keyword);
+
+        if (products.Count == 0)
+        {
+            Console.WriteLine("Không tìm thấy sản phẩm.");
+        }
+
+        return products;
+    }
+
+
 }
