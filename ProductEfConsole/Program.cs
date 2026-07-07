@@ -1,6 +1,7 @@
 ﻿using ProductConsoleEF.Models;
 
 IProductService productService = new ProductService();
+ICategoryService categoryService = new CategoryService();
 
 while (true)
 {
@@ -14,6 +15,7 @@ while (true)
     Console.WriteLine("7. Phân trang sản phẩm");
     Console.WriteLine("8. Sắp xếp sản phẩm");
     Console.WriteLine("9. Tìm kiếm + Sắp xếp + Phân trang");
+    Console.WriteLine("10. Xóa Category");
     Console.WriteLine("0. Thoát");
 
     Console.Write("Chọn: ");
@@ -302,6 +304,21 @@ while (true)
                         Console.WriteLine(product.ToString());
                     }
                 }
+
+                break;
+            }
+        case 10:
+            {
+                int id;
+
+                Console.Write("Nhập ID Category cần xóa: ");
+
+                while (!int.TryParse(Console.ReadLine(), out id))
+                {
+                    Console.Write("ID không hợp lệ. Nhập lại: ");
+                }
+
+                categoryService.DeleteCategory(id);
 
                 break;
             }

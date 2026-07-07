@@ -6,6 +6,7 @@ namespace ProductConsoleEF.Data;
 public class AppDbContext : DbContext
 {
     public DbSet<Student> Students { get; set; }
+    public DbSet<Category> Category { get; set; }
 
     public DbSet<Product> Products { get; set; }
 
